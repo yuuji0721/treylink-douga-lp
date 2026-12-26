@@ -19,12 +19,9 @@
   items.concat(abroad).forEach(function (e) { e.addEventListener('change', calc); });
   calc();
 
-  var nav = id('nav'), links = $$('[data-nav]'), pars = $$('[data-par]'), now = null;
+  var nav = id('nav'), links = $$('[data-nav]'), now = null;
   function onScroll() {
     var line = window.innerHeight * 0.4, cur = '';
-    if (!still.matches) pars.forEach(function (e) {
-      e.style.translate = '0 ' + (e.parentElement.getBoundingClientRect().top * Number(e.getAttribute('data-par'))).toFixed(1) + 'px';
-    });
     links.forEach(function (a) {
       var r = id(a.getAttribute('data-nav')).getBoundingClientRect();
       if (r.top <= line && r.bottom > line) cur = a.getAttribute('data-nav');
@@ -47,8 +44,8 @@
         if (!e.isIntersecting) return;
         io.unobserve(e.target);
         var b = getComputedStyle(e.target).transform, has = b !== 'none';
-        e.target.animate([{ opacity: 0, transform: (has ? b + ' ' : '') + 'translateY(50px)' }, { opacity: 1, transform: has ? b : 'none' }],
-          { duration: 800, delay: (Number(e.target.getAttribute('data-r')) || 0) * 220, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+        e.target.animate([{ opacity: 0, transform: (has ? b + ' ' : '') + 'translateY(20px)' }, { opacity: 1, transform: has ? b : 'none' }],
+          { duration: 600, delay: (Number(e.target.getAttribute('data-r')) || 0) * 120, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
       });
     }, { threshold: 0.15 });
     $$('[data-r]').forEach(function (e) { io.observe(e); });

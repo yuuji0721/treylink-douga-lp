@@ -140,3 +140,7 @@ p,li,dd,summary{text-wrap:pretty}
 .hd .pills{display:none!important}.hd.mopen .pills{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important;position:absolute;left:0;right:0;top:100%;height:auto!important;max-height:calc(100svh - 64px);overflow:auto!important;padding:18px 20px 24px!important;background:#FFF;border-bottom:3px solid #2A2521;box-shadow:0 20px 30px rgba(0,0,0,.25);-webkit-mask-image:none;mask-image:none}
 .hd.mopen .pill{justify-content:center;min-height:52px!important;border-radius:16px!important;padding:0 8px!important}
 .cta{transition:transform .28s ease}.cta.off{transform:translateY(110%)}}
+
+/* 動きは、最初に出てくるときの1回だけ。くり返す動きは止める（見本動画の場面の切り替えは残す） */
+.ring,.shake,.fall,.wall,.beat,.zi,.zo,.mq,.swipe,.heart,.wave i,.wob,.ball,.ball2,.rec{animation:none!important}
+.go,.go:hover{transform:none;transition:none}

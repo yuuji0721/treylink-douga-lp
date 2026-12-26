@@ -91,14 +91,10 @@
   }
   $('#fee').addEventListener('input', calc); $('#leads').addEventListener('input', calc); calc();
 
-  // スクロールに合わせた動き
-  var links = $$('[data-nav]'), pars = $$('[data-par]'), now = null;
+  // 今いる場所をメニューに示す
+  var links = $$('[data-nav]'), now = null;
   function onScroll() {
-    var h = window.innerHeight, line = h * 0.4, id = '';
-    if (!still.matches) pars.forEach(function (e) {
-      var r = e.parentElement.getBoundingClientRect();
-      if (r.bottom > -200 && r.top < h + 200) e.style.translate = '0 ' + (r.top * Number(e.getAttribute('data-par'))).toFixed(1) + 'px';
-    });
+    var line = window.innerHeight * 0.4, id = '';
     links.forEach(function (a) {
       var r = document.getElementById(a.getAttribute('data-nav')).getBoundingClientRect();
       if (r.top <= line && r.bottom > line) id = a.getAttribute('data-nav');
@@ -124,8 +120,8 @@
         io.unobserve(e.target);
         if (still.matches || !e.target.animate) return;
         var b = getComputedStyle(e.target).transform, has = b !== 'none';
-        e.target.animate([{ opacity: 0, transform: (has ? b + ' ' : '') + 'translateY(60px) scale(0.92)' }, { opacity: 1, transform: has ? b : 'none' }],
-          { duration: 900, delay: (Number(e.target.getAttribute('data-r')) || 0) * 260, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+        e.target.animate([{ opacity: 0, transform: (has ? b + ' ' : '') + 'translateY(20px)' }, { opacity: 1, transform: has ? b : 'none' }],
+          { duration: 600, delay: (Number(e.target.getAttribute('data-r')) || 0) * 120, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
       });
     }, { threshold: 0.15 });
     $$('[data-r]').forEach(function (e) { io.observe(e); });
