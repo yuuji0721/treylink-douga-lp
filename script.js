@@ -108,7 +108,7 @@
       links.forEach(function (a) {
         var on = a.getAttribute('data-nav') === id;
         a.setAttribute('aria-current', on ? 'true' : 'false');
-        if (on) nav.scrollTo({ left: a.offsetLeft - nav.offsetLeft - 16, behavior: still.matches ? 'auto' : 'smooth' });
+        if (on && nav.scrollTo) nav.scrollTo({ left: a.offsetLeft - nav.offsetLeft - 16, behavior: still.matches ? 'auto' : 'smooth' });
       });
     }
     show('bar', stage.getBoundingClientRect().bottom < 80);
