@@ -12,8 +12,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #E58A2B;outline-offset:4p
 .big{animation:big 1.4s cubic-bezier(.2,.7,.2,1) backwards}@keyframes big{from{opacity:0;transform:scale(1.12)}}
 .sc.n2{animation:s2 8s infinite both}.sc.n3{animation:s3 12s infinite both}
 .pb.n2{animation:p2 8s linear infinite both}.pb.n3{animation:p3 12s linear infinite both}
-@keyframes s2{0%{opacity:0}5%,50%{opacity:1}55%,100%{opacity:0}}
-@keyframes s3{0%{opacity:0}4%,33.3%{opacity:1}37%,100%{opacity:0}}
+@keyframes s2{0%{opacity:0}5%,56%{opacity:1}61%,100%{opacity:0}}
+@keyframes s3{0%{opacity:0}4%,38%{opacity:1}42%,100%{opacity:0}}
 @keyframes p2{0%{transform:scaleX(0)}50%{transform:scaleX(1)}99%{transform:scaleX(1)}100%{transform:scaleX(0)}}
 @keyframes p3{0%{transform:scaleX(0)}33.3%{transform:scaleX(1)}99%{transform:scaleX(1)}100%{transform:scaleX(0)}}
 .zi{animation:zi 9s ease-in-out infinite alternate}.zo{animation:zi 9s ease-in-out infinite alternate-reverse}
@@ -144,3 +144,5 @@ p,li,dd,summary{text-wrap:pretty}
 /* 動きは、最初に出てくるときの1回だけ。くり返す動きは止める（見本動画の場面の切り替えは残す） */
 .ring,.shake,.fall,.wall,.beat,.zi,.zo,.mq,.swipe,.heart,.wave i,.wob,.ball,.ball2,.rec{animation:none!important}
 .go,.go:hover{transform:none;transition:none}
+
+.pre{opacity:0}

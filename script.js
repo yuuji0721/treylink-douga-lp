@@ -113,17 +113,17 @@
   window.addEventListener('resize', function () { focus(place); onScroll(); });
   focus(place); onScroll();
 
-  if ('IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window && !still.matches) {
+    // 画面に入る前に隠しておき、入ったら1回だけ出す（見えてから消えると点滅に見えるため）
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
         io.unobserve(e.target);
-        if (still.matches || !e.target.animate) return;
-        var b = getComputedStyle(e.target).transform, has = b !== 'none';
-        e.target.animate([{ opacity: 0, transform: (has ? b + ' ' : '') + 'translateY(20px)' }, { opacity: 1, transform: has ? b : 'none' }],
-          { duration: 600, delay: (Number(e.target.getAttribute('data-r')) || 0) * 120, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+        e.target.classList.remove('pre');
+        if (e.target.animate) e.target.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }],
+          { duration: 500, delay: (Number(e.target.getAttribute('data-r')) || 0) * 90, easing: 'ease-out', fill: 'backwards' });
       });
-    }, { threshold: 0.15 });
-    $$('[data-r]').forEach(function (e) { io.observe(e); });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    $$('[data-r]').forEach(function (e) { e.classList.add('pre'); io.observe(e); });
   }
 })();
