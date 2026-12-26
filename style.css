@@ -73,6 +73,7 @@ p,li,dd,summary{text-wrap:pretty}
 .d3 .src{margin-top:auto!important;padding-top:10px;border-top:2px dotted #DDD6CE}
 .ppl{display:block;height:44px;max-width:100%;align-self:flex-start}.hb{height:24px;margin:10px 0;border-radius:12px;background:#DDD6CE;overflow:hidden}.hb i{display:block;height:100%;background:#B84300}
 .d16{background:#2A2521;color:#FFF;border-radius:34px;padding:30px 22px;display:flex;flex-direction:column;gap:12px}.d16 .num span{color:#FFD23F}.d16 .src{color:#D8D0C7}
+.d1 .num span{font-size:min(27vw,180px)}.gap{margin-top:20px!important;font-size:min(5.2vw,24px);line-height:1.6;font-weight:900}.gap b{font-size:1.5em;color:#B84300}.d1 .bars b{font-size:24px}
 /* プラン */
 .tabs{display:grid;gap:10px}.tab{font:inherit;cursor:pointer;text-align:left;display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:2px 12px;min-height:72px;padding:11px 18px;border:3px solid #2A2521;border-radius:20px;line-height:1.35}
 .tab strong{grid-column:1/-1;font-size:min(5.6vw,22px);font-weight:900;letter-spacing:-.02em}.tab span{flex:none;font-size:14px;font-weight:700}.tab span:last-child{font-weight:900}
